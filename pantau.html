@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantau Laporan — LaporUSU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21s7-6.2 7-11.5A7 7 0 1 0 5 9.5C5 14.8 12 21 12 21Z"/>
+            <path d="M12 7v4"/>
+            <circle cx="12" cy="14" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span>LaporUSU</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="css-toggle-input">
+      <label for="nav-toggle" class="hamburger-btn" aria-label="Buka menu navigasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+      </label>
+
+      <div class="nav-menu-wrap">
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="index.html" class="nav-link">Beranda</a>
+          <a href="pantau.html" class="nav-link nav-link--active">Pantau</a>
+          <a href="index.html#statistik" class="nav-link">Statistik</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-outline btn-sm">Masuk</a>
+          <a href="login.html" class="btn btn-primary btn-sm">Buat Laporan</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <h1 class="page-title">Laporanmu, terus terpantau.</h1>
+      <p class="page-subtitle">Semua laporan yang telah dikirim, beserta perkembangan terbarunya.</p>
+    </section>
+
+    <section class="kpi-grid" aria-label="Ringkasan status laporan">
+      <div class="kpi-card kpi-card--primary">
+        <div class="kpi-value">6</div>
+        <div class="kpi-label">Laporan terkirim</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">1</div>
+        <div class="kpi-label">Diterima</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">1</div>
+        <div class="kpi-label">Diverifikasi</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">2</div>
+        <div class="kpi-label">Dikerjakan</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">2</div>
+        <div class="kpi-label">Selesai</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="list-head">
+        <h2 class="list-head-title">Riwayat laporan</h2>
+        <span class="list-head-meta">6 laporan · Data contoh</span>
+      </div>
+
+      <input type="radio" name="fstatus" id="st-all" class="css-toggle-input" checked>
+      <input type="radio" name="fstatus" id="st-diterima" class="css-toggle-input">
+      <input type="radio" name="fstatus" id="st-diverifikasi" class="css-toggle-input">
+      <input type="radio" name="fstatus" id="st-dikerjakan" class="css-toggle-input">
+      <input type="radio" name="fstatus" id="st-selesai" class="css-toggle-input">
+
+      <input type="radio" name="fkat" id="kat-all" class="css-toggle-input" checked>
+      <input type="radio" name="fkat" id="kat-wifi" class="css-toggle-input">
+      <input type="radio" name="fkat" id="kat-toilet" class="css-toggle-input">
+      <input type="radio" name="fkat" id="kat-penerangan" class="css-toggle-input">
+      <input type="radio" name="fkat" id="kat-ac" class="css-toggle-input">
+      <input type="radio" name="fkat" id="kat-kebersihan" class="css-toggle-input">
+      <input type="radio" name="fkat" id="kat-jalan" class="css-toggle-input">
+
+      <input type="radio" name="fsort" id="sort-newest" class="css-toggle-input" checked>
+      <input type="radio" name="fsort" id="sort-oldest" class="css-toggle-input">
+
+      <div class="filter-bar">
+        <input type="search" class="filter-search" placeholder="Cari judul atau nomor laporan" aria-label="Cari judul atau nomor laporan">
+
+        <details class="filter-dropdown">
+          <summary>
+            <span>
+              <span class="filter-val lbl-st-all">Semua status</span>
+              <span class="filter-val lbl-st-diterima">Diterima</span>
+              <span class="filter-val lbl-st-diverifikasi">Diverifikasi</span>
+              <span class="filter-val lbl-st-dikerjakan">Dikerjakan</span>
+              <span class="filter-val lbl-st-selesai">Selesai</span>
+            </span>
+          </summary>
+          <div class="filter-menu">
+            <label for="st-all" class="filter-option">Semua status</label>
+            <label for="st-diterima" class="filter-option">Diterima</label>
+            <label for="st-diverifikasi" class="filter-option">Diverifikasi</label>
+            <label for="st-dikerjakan" class="filter-option">Dikerjakan</label>
+            <label for="st-selesai" class="filter-option">Selesai</label>
+          </div>
+        </details>
+
+        <details class="filter-dropdown">
+          <summary>
+            <span>
+              <span class="filter-val lbl-kat-all">Semua kategori</span>
+              <span class="filter-val lbl-kat-wifi">WiFi &amp; Internet</span>
+              <span class="filter-val lbl-kat-toilet">Toilet</span>
+              <span class="filter-val lbl-kat-penerangan">Penerangan</span>
+              <span class="filter-val lbl-kat-ac">AC &amp; Ruang Kelas</span>
+              <span class="filter-val lbl-kat-kebersihan">Kebersihan</span>
+              <span class="filter-val lbl-kat-jalan">Jalan &amp; Trotoar</span>
+            </span>
+          </summary>
+          <div class="filter-menu">
+            <label for="kat-all" class="filter-option">Semua kategori</label>
+            <label for="kat-wifi" class="filter-option">WiFi &amp; Internet</label>
+            <label for="kat-toilet" class="filter-option">Toilet</label>
+            <label for="kat-penerangan" class="filter-option">Penerangan</label>
+            <label for="kat-ac" class="filter-option">AC &amp; Ruang Kelas</label>
+            <label for="kat-kebersihan" class="filter-option">Kebersihan</label>
+            <label for="kat-jalan" class="filter-option">Jalan &amp; Trotoar</label>
+          </div>
+        </details>
+
+        <details class="filter-dropdown">
+          <summary>
+            <span>
+              <span class="filter-val lbl-sort-newest">Terbaru</span>
+              <span class="filter-val lbl-sort-oldest">Terlama</span>
+            </span>
+          </summary>
+          <div class="filter-menu">
+            <label for="sort-newest" class="filter-option">Terbaru</label>
+            <label for="sort-oldest" class="filter-option">Terlama</label>
+          </div>
+        </details>
+      </div>
+
+      <div class="table-card">
+        <div class="table-head-row">
+          <div>Laporan</div>
+          <div>Kategori</div>
+          <div>Dikirim</div>
+          <div>Status</div>
+          <div>Aksi</div>
+        </div>
+
+        <div class="report-tbody-flex">
+          <article class="report-row row-st-diterima row-kat-wifi">
+            <div>
+              <h3 class="report-row-title">WiFi perpustakaan sering terputus</h3>
+              <p class="report-row-sub">#LAP-024 · Perpustakaan pusat</p>
+            </div>
+            <div class="report-row-cell">WiFi &amp; Internet</div>
+            <div class="report-row-cell">20 Mei 2026</div>
+            <div><span class="badge-pill badge-diterima">Diterima</span></div>
+            <div><a href="detail.html#lap-024" class="report-row-action">Lihat detail</a></div>
+          </article>
+
+          <article class="report-row row-st-diverifikasi row-kat-toilet">
+            <div>
+              <h3 class="report-row-title">Air toilet tidak mengalir</h3>
+              <p class="report-row-sub">#LAP-021 · Gedung kuliah Fakultas Teknik</p>
+            </div>
+            <div class="report-row-cell">Toilet</div>
+            <div class="report-row-cell">19 Mei 2026</div>
+            <div><span class="badge-pill badge-diverifikasi">Diverifikasi</span></div>
+            <div><a href="detail.html#lap-021" class="report-row-action">Lihat detail</a></div>
+          </article>
+
+          <article class="report-row row-st-dikerjakan row-kat-penerangan">
+            <div>
+              <h3 class="report-row-title">Lampu jalan mati di depan fakultas</h3>
+              <p class="report-row-sub">#LAP-018 · Jl. Almamater, Fakultas Teknik</p>
+            </div>
+            <div class="report-row-cell">Penerangan</div>
+            <div class="report-row-cell">18 Mei 2026</div>
+            <div><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+            <div><a href="detail.html#lap-018" class="report-row-action">Lihat detail</a></div>
+          </article>
+
+          <article class="report-row row-st-dikerjakan row-kat-ac">
+            <div>
+              <h3 class="report-row-title">AC ruang kelas tidak dingin</h3>
+              <p class="report-row-sub">#LAP-015 · Fakultas Ekonomi dan Bisnis</p>
+            </div>
+            <div class="report-row-cell">AC &amp; Ruang Kelas</div>
+            <div class="report-row-cell">16 Mei 2026</div>
+            <div><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+            <div><a href="detail.html#lap-015" class="report-row-action">Lihat detail</a></div>
+          </article>
+
+          <article class="report-row row-st-selesai row-kat-kebersihan">
+            <div>
+              <h3 class="report-row-title">Sampah menumpuk di area kantin</h3>
+              <p class="report-row-sub">#LAP-012 · Kantin Fakultas Ilmu Budaya</p>
+            </div>
+            <div class="report-row-cell">Kebersihan</div>
+            <div class="report-row-cell">14 Mei 2026</div>
+            <div><span class="badge-pill badge-selesai">Selesai</span></div>
+            <div><a href="detail.html#lap-012" class="report-row-action">Lihat detail</a></div>
+          </article>
+
+          <article class="report-row row-st-selesai row-kat-jalan">
+            <div>
+              <h3 class="report-row-title">Trotoar rusak dekat pintu masuk</h3>
+              <p class="report-row-sub">#LAP-008 · Pintu 1 USU, Jl. Dr. Mansyur</p>
+            </div>
+            <div class="report-row-cell">Jalan &amp; Trotoar</div>
+            <div class="report-row-cell">11 Mei 2026</div>
+            <div><span class="badge-pill badge-selesai">Selesai</span></div>
+            <div><a href="detail.html#lap-008" class="report-row-action">Lihat detail</a></div>
+          </article>
+        </div>
+
+        <div class="table-foot-row">
+          <span>Menampilkan seluruh 6 laporan</span>
+          <span>Terakhir diperbarui: 20 Mei 2026</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-simple">
+    <div class="container footer-simple-inner">
+      <div class="footer-simple-left">
+        <span class="footer-simple-brand">LaporUSU</span>
+        <span>Suara Anda berarti untuk perubahan kampus.</span>
+      </div>
+      <span class="footer-simple-tag">LAPOR / PANTAU / TUNTAS</span>
+    </div>
+  </footer>
+</body>
+</html>

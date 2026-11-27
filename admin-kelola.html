@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Laporan (Admin) — LaporUSU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="admin-kelola.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21s7-6.2 7-11.5A7 7 0 1 0 5 9.5C5 14.8 12 21 12 21Z"/>
+            <path d="M12 7v4"/>
+            <circle cx="12" cy="14" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span>LaporUSU</span>
+      </a>
+      <a href="login.html" class="admin-header-link">Keluar</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <h1 class="page-title">Setiap laporan, satu langkah perubahan.</h1>
+      <p class="page-subtitle">Kelola seluruh laporan warga kampus dan perbarui tindak lanjutnya.</p>
+    </section>
+
+    <div id="simpan-berhasil" class="alert-banner">
+      <span>Perubahan status dan catatan tindak lanjut telah disimpan dan akan terlihat oleh pelapor.</span>
+      <a href="admin-kelola.html" class="alert-close">Tutup</a>
+    </div>
+
+    <section class="kpi-grid" aria-label="Ringkasan seluruh laporan">
+      <div class="kpi-card kpi-card--primary">
+        <div class="kpi-value">24</div>
+        <div class="kpi-label">Total laporan</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">6</div>
+        <div class="kpi-label">Diterima</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">5</div>
+        <div class="kpi-label">Diverifikasi</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">8</div>
+        <div class="kpi-label">Dikerjakan</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">5</div>
+        <div class="kpi-label">Selesai</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="list-head">
+        <h2 class="list-head-title">Semua laporan</h2>
+        <span class="list-head-meta">24 laporan · Data contoh</span>
+      </div>
+
+      <!-- Filter radio states -->
+      <input type="radio" name="fstatus" id="st-all" class="css-toggle-input" checked>
+      <input type="radio" name="fstatus" id="st-diterima" class="css-toggle-input">
+      <input type="radio" name="fstatus" id="st-diverifikasi" class="css-toggle-input">
+      <input type="radio" name="fstatus" id="st-dikerjakan" class="css-toggle-input">
+      <input type="radio" name="fstatus" id="st-selesai" class="css-toggle-input">
+
+      <input type="radio" name="fkat" id="kat-all" class="css-toggle-input" checked>
+      <input type="radio" name="fkat" id="kat-wifi" class="css-toggle-input">
+      <input type="radio" name="fkat" id="kat-toilet" class="css-toggle-input">
+      <input type="radio" name="fkat" id="kat-penerangan" class="css-toggle-input">
+      <input type="radio" name="fkat" id="kat-ac" class="css-toggle-input">
+      <input type="radio" name="fkat" id="kat-kebersihan" class="css-toggle-input">
+      <input type="radio" name="fkat" id="kat-jalan" class="css-toggle-input">
+      <input type="radio" name="fkat" id="kat-parkir" class="css-toggle-input">
+
+      <input type="radio" name="fsort" id="sort-newest" class="css-toggle-input" checked>
+      <input type="radio" name="fsort" id="sort-oldest" class="css-toggle-input">
+
+      <!-- Pagination radio states -->
+      <input type="radio" name="apage" id="page-1" class="css-toggle-input" checked>
+      <input type="radio" name="apage" id="page-2" class="css-toggle-input">
+      <input type="radio" name="apage" id="page-3" class="css-toggle-input">
+
+      <!-- Selected row radio states -->
+      <input type="radio" name="apick" id="pick-024" class="css-toggle-input" checked>
+      <input type="radio" name="apick" id="pick-023" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-022" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-021" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-020" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-019" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-018" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-017" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-016" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-015" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-014" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-013" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-012" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-011" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-010" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-009" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-008" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-007" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-006" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-005" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-004" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-003" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-002" class="css-toggle-input">
+      <input type="radio" name="apick" id="pick-001" class="css-toggle-input">
+
+      <div class="filter-bar">
+        <input type="search" class="filter-search" placeholder="Cari judul, nomor, atau pelapor" aria-label="Cari judul, nomor, atau pelapor">
+
+        <details class="filter-dropdown">
+          <summary>
+            <span>
+              <span class="filter-val lbl-st-all">Semua status</span>
+              <span class="filter-val lbl-st-diterima">Diterima</span>
+              <span class="filter-val lbl-st-diverifikasi">Diverifikasi</span>
+              <span class="filter-val lbl-st-dikerjakan">Dikerjakan</span>
+              <span class="filter-val lbl-st-selesai">Selesai</span>
+            </span>
+          </summary>
+          <div class="filter-menu">
+            <label for="st-all" class="filter-option">Semua status</label>
+            <label for="st-diterima" class="filter-option">Diterima</label>
+            <label for="st-diverifikasi" class="filter-option">Diverifikasi</label>
+            <label for="st-dikerjakan" class="filter-option">Dikerjakan</label>
+            <label for="st-selesai" class="filter-option">Selesai</label>
+          </div>
+        </details>
+
+        <details class="filter-dropdown">
+          <summary>
+            <span>
+              <span class="filter-val lbl-kat-all">Semua kategori</span>
+              <span class="filter-val lbl-kat-wifi">WiFi &amp; Internet</span>
+              <span class="filter-val lbl-kat-toilet">Toilet</span>
+              <span class="filter-val lbl-kat-penerangan">Penerangan</span>
+              <span class="filter-val lbl-kat-ac">AC &amp; Ruang Kelas</span>
+              <span class="filter-val lbl-kat-kebersihan">Kebersihan</span>
+              <span class="filter-val lbl-kat-jalan">Jalan &amp; Trotoar</span>
+              <span class="filter-val lbl-kat-parkir">Parkir</span>
+            </span>
+          </summary>
+          <div class="filter-menu">
+            <label for="kat-all" class="filter-option">Semua kategori</label>
+            <label for="kat-wifi" class="filter-option">WiFi &amp; Internet</label>
+            <label for="kat-toilet" class="filter-option">Toilet</label>
+            <label for="kat-penerangan" class="filter-option">Penerangan</label>
+            <label for="kat-ac" class="filter-option">AC &amp; Ruang Kelas</label>
+            <label for="kat-kebersihan" class="filter-option">Kebersihan</label>
+            <label for="kat-jalan" class="filter-option">Jalan &amp; Trotoar</label>
+            <label for="kat-parkir" class="filter-option">Parkir</label>
+          </div>
+        </details>
+
+        <details class="filter-dropdown">
+          <summary>
+            <span>
+              <span class="filter-val lbl-sort-newest">Terbaru</span>
+              <span class="filter-val lbl-sort-oldest">Terlama</span>
+            </span>
+          </summary>
+          <div class="filter-menu">
+            <label for="sort-newest" class="filter-option">Terbaru</label>
+            <label for="sort-oldest" class="filter-option">Terlama</label>
+          </div>
+        </details>
+      </div>
+
+      <div class="admin-split">
+        <div class="table-card">
+          <div class="admin-table-head">
+            <div>Laporan</div>
+            <div>Pelapor</div>
+            <div>Status</div>
+            <div>Aksi</div>
+          </div>
+
+          <!-- Page 1 (1-8) -->
+          <div class="admin-page-group admin-page-1 report-tbody-flex">
+            <article class="admin-table-row report-row row-st-diterima row-kat-wifi row-pick-024">
+              <div>
+                <h3 class="report-row-title">WiFi perpustakaan sering terputus</h3>
+                <p class="report-row-sub">#LAP-024 · WiFi &amp; Internet</p>
+              </div>
+              <div>
+                <div class="report-row-cell">Nadia Putri</div>
+                <div class="report-row-sub">20 Mei 2026</div>
+              </div>
+              <div><span class="badge-pill badge-diterima">Diterima</span></div>
+              <div>
+                <label for="pick-024" class="admin-row-btn">
+                  <span class="admin-btn-default">Ubah status</span>
+                  <span class="admin-btn-selected">Dipilih</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="admin-table-row report-row row-st-diterima row-kat-ac row-pick-023">
+              <div>
+                <h3 class="report-row-title">Atap koridor bocor saat hujan</h3>
+                <p class="report-row-sub">#LAP-023 · AC &amp; Ruang Kelas</p>
+              </div>
+              <div>
+                <div class="report-row-cell">Rizky Pratama</div>
+                <div class="report-row-sub">20 Mei 2026</div>
+              </div>
+              <div><span class="badge-pill badge-diterima">Diterima</span></div>
+              <div>
+                <label for="pick-023" class="admin-row-btn">
+                  <span class="admin-btn-default">Ubah status</span>
+                  <span class="admin-btn-selected">Dipilih</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="admin-table-row report-row row-st-diverifikasi row-kat-kebersihan row-pick-022">
+              <div>
+                <h3 class="report-row-title">Tempat sampah kantin penuh</h3>
+                <p class="report-row-sub">#LAP-022 · Kebersihan</p>
+              </div>
+              <div>
+                <div class="report-row-cell">Anonim</div>
+                <div class="report-row-sub">20 Mei 2026</div>
+              </div>
+              <div><span class="badge-pill badge-diverifikasi">Diverifikasi</span></div>
+              <div>
+                <label for="pick-022" class="admin-row-btn">
+                  <span class="admin-btn-default">Ubah status</span>
+                  <span class="admin-btn-selected">Dipilih</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="admin-table-row report-row row-st-diverifikasi row-kat-toilet row-pick-021">
+              <div>
+                <h3 class="report-row-title">Air toilet tidak mengalir</h3>
+                <p class="report-row-sub">#LAP-021 · Toilet</p>
+              </div>
+              <div>
+                <div class="report-row-cell">Nadia Putri</div>
+                <div class="report-row-sub">19 Mei 2026</div>
+              </div>
+              <div><span class="badge-pill badge-diverifikasi">Diverifikasi</span></div>
+              <div>
+                <label for="pick-021" class="admin-row-btn">
+                  <span class="admin-btn-default">Ubah status</span>
+                  <span class="admin-btn-selected">Dipilih</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="admin-table-row report-row row-st-dikerjakan row-kat-parkir row-pick-020">
+              <div>
+                <h3 class="report-row-title">Parkir motor menghalangi jalan</h3>
+                <p class="report-row-sub">#LAP-020 · Parkir</p>
+              </div>
+              <div>
+                <div class="report-row-cell">Dimas Saputra</div>
+                <div class="report-row-sub">19 Mei 2026</div>
+              </div>
+              <div><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+              <div>
+                <label for="pick-020" class="admin-row-btn">
+                  <span class="admin-btn-default">Ubah status</span>
+                  <span class="admin-btn-selected">Dipilih</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="admin-table-row report-row row-st-dikerjakan row-kat-jalan row-pick-019">
+              <div>
+                <h3 class="report-row-title">Jalan berlubang di pintu 4</h3>
+                <p class="report-row-sub">#LAP-019 · Jalan &amp; Trotoar</p>
+              </div>
+              <div>
+                <div class="report-row-cell">Siti Aisyah</div>
+                <div class="report-row-sub">19 Mei 2026</div>
+              </div>
+              <div><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+              <div>
+                <label for="pick-019" class="admin-row-btn">
+                  <span class="admin-btn-default">Ubah status</span>
+                  <span class="admin-btn-selected">Dipilih</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="admin-table-row report-row row-st-dikerjakan row-kat-penerangan row-pick-018">
+              <div>
+                <h3 class="report-row-title">Lampu jalan mati di depan fakultas</h3>
+                <p class="report-row-sub">#LAP-018 · Penerangan</p>
+              </div>
+              <div>
+                <div class="report-row-cell">Nadia Putri</div>
+                <div class="report-row-sub">19 Mei 2026</div>
+              </div>
+              <div><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+              <div>
+                <label for="pick-018" class="admin-row-btn">
+                  <span class="admin-btn-default">Ubah status</span>
+                  <span class="admin-btn-selected">Dipilih</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="admin-table-row report-row row-st-selesai row-kat-kebersihan row-pick-017">
+              <div>
+                <h3 class="report-row-title">Keran air taman terus mengalir</h3>
+                <p class="report-row-sub">#LAP-017 · Kebersihan</p>
+              </div>
+              <div>
+                <div class="report-row-cell">Anonim</div>
+                <div class="report-row-sub">19 Mei 2026</div>
+              </div>
+              <div><span class="badge-pill badge-selesai">Selesai</span></div>
+              <div>
+                <label for="pick-017" class="admin-row-btn">
+                  <span class="admin-btn-default">Ubah status</span>
+                  <span class="admin-btn-selected">Dipilih</span>
+                </label>
+              </div>
+            </article>
+          </div>
+
+          <!-- Page 2 (9-16) -->
+          <div class="admin-page-group admin-page-2 report-tbody-flex">
+            <article class="admin-table-row report-row row-st-dikerjakan row-kat-ac row-pick-016">
+              <div><h3 class="report-row-title">Proyektor aula rusak</h3><p class="report-row-sub">#LAP-016 · AC &amp; Ruang Kelas</p></div>
+              <div><div class="report-row-cell">Bagus Pratama</div><div class="report-row-sub">18 Mei 2026</div></div>
+              <div><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+              <div><label for="pick-016" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-dikerjakan row-kat-ac row-pick-015">
+              <div><h3 class="report-row-title">AC ruang kelas tidak dingin</h3><p class="report-row-sub">#LAP-015 · AC &amp; Ruang Kelas</p></div>
+              <div><div class="report-row-cell">Anonim</div><div class="report-row-sub">16 Mei 2026</div></div>
+              <div><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+              <div><label for="pick-015" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-diverifikasi row-kat-penerangan row-pick-014">
+              <div><h3 class="report-row-title">Lampu selasar lantai 2 berkedip</h3><p class="report-row-sub">#LAP-014 · Penerangan</p></div>
+              <div><div class="report-row-cell">Maya Sari</div><div class="report-row-sub">16 Mei 2026</div></div>
+              <div><span class="badge-pill badge-diverifikasi">Diverifikasi</span></div>
+              <div><label for="pick-014" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-diterima row-kat-wifi row-pick-013">
+              <div><h3 class="report-row-title">Sinyal WiFi lemah di gedung Fasilkom</h3><p class="report-row-sub">#LAP-013 · WiFi &amp; Internet</p></div>
+              <div><div class="report-row-cell">Hendra Wijaya</div><div class="report-row-sub">15 Mei 2026</div></div>
+              <div><span class="badge-pill badge-diterima">Diterima</span></div>
+              <div><label for="pick-013" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-selesai row-kat-kebersihan row-pick-012">
+              <div><h3 class="report-row-title">Sampah menumpuk di area kantin</h3><p class="report-row-sub">#LAP-012 · Kebersihan</p></div>
+              <div><div class="report-row-cell">Anonim</div><div class="report-row-sub">14 Mei 2026</div></div>
+              <div><span class="badge-pill badge-selesai">Selesai</span></div>
+              <div><label for="pick-012" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-diterima row-kat-parkir row-pick-011">
+              <div><h3 class="report-row-title">Garis batas parkir pudar</h3><p class="report-row-sub">#LAP-011 · Parkir</p></div>
+              <div><div class="report-row-cell">Fajar Nugroho</div><div class="report-row-sub">14 Mei 2026</div></div>
+              <div><span class="badge-pill badge-diterima">Diterima</span></div>
+              <div><label for="pick-011" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-diverifikasi row-kat-toilet row-pick-010">
+              <div><h3 class="report-row-title">Pintu bilik toilet gedung B rusak</h3><p class="report-row-sub">#LAP-010 · Toilet</p></div>
+              <div><div class="report-row-cell">Lestari Putri</div><div class="report-row-sub">13 Mei 2026</div></div>
+              <div><span class="badge-pill badge-diverifikasi">Diverifikasi</span></div>
+              <div><label for="pick-010" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-dikerjakan row-kat-jalan row-pick-009">
+              <div><h3 class="report-row-title">Drainase mampet depan gedung biro</h3><p class="report-row-sub">#LAP-009 · Jalan &amp; Trotoar</p></div>
+              <div><div class="report-row-cell">Andre Harahap</div><div class="report-row-sub">12 Mei 2026</div></div>
+              <div><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+              <div><label for="pick-009" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+          </div>
+
+          <!-- Page 3 (17-24) -->
+          <div class="admin-page-group admin-page-3 report-tbody-flex">
+            <article class="admin-table-row report-row row-st-selesai row-kat-jalan row-pick-008">
+              <div><h3 class="report-row-title">Trotoar rusak dekat pintu masuk</h3><p class="report-row-sub">#LAP-008 · Jalan &amp; Trotoar</p></div>
+              <div><div class="report-row-cell">Siti Aisyah</div><div class="report-row-sub">11 Mei 2026</div></div>
+              <div><span class="badge-pill badge-selesai">Selesai</span></div>
+              <div><label for="pick-008" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-selesai row-kat-penerangan row-pick-007">
+              <div><h3 class="report-row-title">Lampu taman pusat mahasiswa padam</h3><p class="report-row-sub">#LAP-007 · Penerangan</p></div>
+              <div><div class="report-row-cell">Rafi Lubis</div><div class="report-row-sub">10 Mei 2026</div></div>
+              <div><span class="badge-pill badge-selesai">Selesai</span></div>
+              <div><label for="pick-007" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-diterima row-kat-parkir row-pick-006">
+              <div><h3 class="report-row-title">Atap kanopi parkir sepeda lepas</h3><p class="report-row-sub">#LAP-006 · Parkir</p></div>
+              <div><div class="report-row-cell">Anonim</div><div class="report-row-sub">09 Mei 2026</div></div>
+              <div><span class="badge-pill badge-diterima">Diterima</span></div>
+              <div><label for="pick-006" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-diverifikasi row-kat-wifi row-pick-005">
+              <div><h3 class="report-row-title">Router ruang baca pascasarjana offline</h3><p class="report-row-sub">#LAP-005 · WiFi &amp; Internet</p></div>
+              <div><div class="report-row-cell">Dina Nasution</div><div class="report-row-sub">08 Mei 2026</div></div>
+              <div><span class="badge-pill badge-diverifikasi">Diverifikasi</span></div>
+              <div><label for="pick-005" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-dikerjakan row-kat-toilet row-pick-004">
+              <div><h3 class="report-row-title">Pipa wastafel bocor di lantai 1</h3><p class="report-row-sub">#LAP-004 · Toilet</p></div>
+              <div><div class="report-row-cell">Kevin Simanjuntak</div><div class="report-row-sub">07 Mei 2026</div></div>
+              <div><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+              <div><label for="pick-004" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-dikerjakan row-kat-jalan row-pick-003">
+              <div><h3 class="report-row-title">Penanda zebra cross gerbang 2 pudar</h3><p class="report-row-sub">#LAP-003 · Jalan &amp; Trotoar</p></div>
+              <div><div class="report-row-cell">Nadia Putri</div><div class="report-row-sub">06 Mei 2026</div></div>
+              <div><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+              <div><label for="pick-003" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-diterima row-kat-kebersihan row-pick-002">
+              <div><h3 class="report-row-title">Daun kering menumpuk di selokan</h3><p class="report-row-sub">#LAP-002 · Kebersihan</p></div>
+              <div><div class="report-row-cell">Anonim</div><div class="report-row-sub">05 Mei 2026</div></div>
+              <div><span class="badge-pill badge-diterima">Diterima</span></div>
+              <div><label for="pick-002" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+            <article class="admin-table-row report-row row-st-selesai row-kat-ac row-pick-001">
+              <div><h3 class="report-row-title">Stopkontak ruang seminar longgar</h3><p class="report-row-sub">#LAP-001 · AC &amp; Ruang Kelas</p></div>
+              <div><div class="report-row-cell">Tania Siregar</div><div class="report-row-sub">04 Mei 2026</div></div>
+              <div><span class="badge-pill badge-selesai">Selesai</span></div>
+              <div><label for="pick-001" class="admin-row-btn"><span class="admin-btn-default">Ubah status</span><span class="admin-btn-selected">Dipilih</span></label></div>
+            </article>
+          </div>
+
+          <div class="table-foot-row">
+            <span>
+              <span class="pg-range-1">1–8 dari 24 laporan</span>
+              <span class="pg-range-2">9–16 dari 24 laporan</span>
+              <span class="pg-range-3">17–24 dari 24 laporan</span>
+            </span>
+            <div class="pagination">
+              <label for="page-1" class="page-btn pg-prev-1">Sebelumnya</label>
+              <label for="page-1" class="page-btn pg-prev-2">Sebelumnya</label>
+              <label for="page-2" class="page-btn pg-prev-3">Sebelumnya</label>
+
+              <label for="page-1" class="page-btn page-btn--num pg-num-1">1</label>
+              <label for="page-2" class="page-btn page-btn--num pg-num-2">2</label>
+              <label for="page-3" class="page-btn page-btn--num pg-num-3">3</label>
+
+              <label for="page-2" class="page-btn pg-next-1">Berikutnya</label>
+              <label for="page-3" class="page-btn pg-next-2">Berikutnya</label>
+              <label for="page-3" class="page-btn pg-next-3">Berikutnya</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right-Side Action Drawer -->
+        <aside class="admin-drawer">
+          <div class="drawer-pane drawer-024">
+            <div class="drawer-kicker">TINDAK LANJUT LAPORAN</div>
+            <h2 class="drawer-title">Ubah status</h2>
+            <div class="drawer-code-row"><span>#LAP-024</span><a href="admin-detail.html#lap-024" class="drawer-detail-link">Detail</a></div>
+            <h3 class="drawer-report-title">WiFi perpustakaan sering terputus</h3>
+            <p class="drawer-report-meta">Nadia Putri · 20 Mei 2026<br>Perpustakaan pusat</p>
+            <form action="#simpan-berhasil" method="get">
+              <div class="form-group">
+                <span class="form-label">Status saat ini</span>
+                <span class="badge-pill badge-diterima">Diterima</span>
+              </div>
+              <div class="form-group">
+                <label for="status-024" class="form-label">Status baru *</label>
+                <select id="status-024" class="form-control">
+                  <option value="diterima">Diterima</option>
+                  <option value="diverifikasi" selected>Diverifikasi</option>
+                  <option value="dikerjakan">Dikerjakan</option>
+                  <option value="selesai">Selesai</option>
+                </select>
+                <p class="field-hint">Pilihan: Diterima, Diverifikasi, Dikerjakan, Selesai.</p>
+              </div>
+              <div class="form-group">
+                <label for="note-024" class="form-label">Catatan tindak lanjut *</label>
+                <textarea id="note-024" class="form-control" required>Laporan telah diperiksa dan diteruskan ke tim TI untuk pengecekan jaringan.</textarea>
+              </div>
+              <p class="field-hint">Status dan catatan akan terlihat oleh pelapor.</p>
+              <div class="drawer-actions">
+                <a href="admin-kelola.html" class="btn btn-outline">Batal</a>
+                <button type="submit" class="btn btn-primary">Simpan perubahan</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="drawer-pane drawer-023">
+            <div class="drawer-kicker">TINDAK LANJUT LAPORAN</div>
+            <h2 class="drawer-title">Ubah status</h2>
+            <div class="drawer-code-row"><span>#LAP-023</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div>
+            <h3 class="drawer-report-title">Atap koridor bocor saat hujan</h3>
+            <p class="drawer-report-meta">Rizky Pratama · 20 Mei 2026<br>Gedung Kuliah Fakultas Teknik</p>
+            <form action="#simpan-berhasil" method="get">
+              <div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-diterima">Diterima</span></div>
+              <div class="form-group"><label for="status-023" class="form-label">Status baru *</label><select id="status-023" class="form-control"><option>Diterima</option><option selected>Diverifikasi</option><option>Dikerjakan</option><option>Selesai</option></select></div>
+              <div class="form-group"><label for="note-023" class="form-label">Catatan tindak lanjut *</label><textarea id="note-023" class="form-control" required>Tim pemeliharaan gedung dijadwalkan meninjau titik kebocoran talang.</textarea></div>
+              <p class="field-hint">Status dan catatan akan terlihat oleh pelapor.</p>
+              <div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div>
+            </form>
+          </div>
+
+          <div class="drawer-pane drawer-022">
+            <div class="drawer-kicker">TINDAK LANJUT LAPORAN</div>
+            <h2 class="drawer-title">Ubah status</h2>
+            <div class="drawer-code-row"><span>#LAP-022</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div>
+            <h3 class="drawer-report-title">Tempat sampah kantin penuh</h3>
+            <p class="drawer-report-meta">Anonim · 20 Mei 2026<br>Kantin Fakultas Ilmu Budaya</p>
+            <form action="#simpan-berhasil" method="get">
+              <div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-diverifikasi">Diverifikasi</span></div>
+              <div class="form-group"><label for="status-022" class="form-label">Status baru *</label><select id="status-022" class="form-control"><option>Diterima</option><option>Diverifikasi</option><option selected>Dikerjakan</option><option>Selesai</option></select></div>
+              <div class="form-group"><label for="note-022" class="form-label">Catatan tindak lanjut *</label><textarea id="note-022" class="form-control" required>Petugas kebersihan sedang menuju area kantin untuk pengangkutan tambahan.</textarea></div>
+              <p class="field-hint">Status dan catatan akan terlihat oleh pelapor.</p>
+              <div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div>
+            </form>
+          </div>
+
+          <div class="drawer-pane drawer-021">
+            <div class="drawer-kicker">TINDAK LANJUT LAPORAN</div>
+            <h2 class="drawer-title">Ubah status</h2>
+            <div class="drawer-code-row"><span>#LAP-021</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div>
+            <h3 class="drawer-report-title">Air toilet tidak mengalir</h3>
+            <p class="drawer-report-meta">Nadia Putri · 19 Mei 2026<br>Gedung kuliah Fakultas Teknik</p>
+            <form action="#simpan-berhasil" method="get">
+              <div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-diverifikasi">Diverifikasi</span></div>
+              <div class="form-group"><label for="status-021" class="form-label">Status baru *</label><select id="status-021" class="form-control"><option>Diterima</option><option>Diverifikasi</option><option selected>Dikerjakan</option><option>Selesai</option></select></div>
+              <div class="form-group"><label for="note-021" class="form-label">Catatan tindak lanjut *</label><textarea id="note-021" class="form-control" required>Teknisi pipa sedang memeriksa tekanan pompa air lantai 2.</textarea></div>
+              <p class="field-hint">Status dan catatan akan terlihat oleh pelapor.</p>
+              <div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div>
+            </form>
+          </div>
+
+          <div class="drawer-pane drawer-020">
+            <div class="drawer-kicker">TINDAK LANJUT LAPORAN</div>
+            <h2 class="drawer-title">Ubah status</h2>
+            <div class="drawer-code-row"><span>#LAP-020</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div>
+            <h3 class="drawer-report-title">Parkir motor menghalangi jalan</h3>
+            <p class="drawer-report-meta">Dimas Saputra · 19 Mei 2026<br>Area Parkir FISIP USU</p>
+            <form action="#simpan-berhasil" method="get">
+              <div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+              <div class="form-group"><label for="status-020" class="form-label">Status baru *</label><select id="status-020" class="form-control"><option>Diterima</option><option>Diverifikasi</option><option>Dikerjakan</option><option selected>Selesai</option></select></div>
+              <div class="form-group"><label for="note-020" class="form-label">Catatan tindak lanjut *</label><textarea id="note-020" class="form-control" required>Petugas keamanan kampus melakukan penataan ulang jalur akses kendaraan.</textarea></div>
+              <p class="field-hint">Status dan catatan akan terlihat oleh pelapor.</p>
+              <div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div>
+            </form>
+          </div>
+
+          <div class="drawer-pane drawer-019">
+            <div class="drawer-kicker">TINDAK LANJUT LAPORAN</div>
+            <h2 class="drawer-title">Ubah status</h2>
+            <div class="drawer-code-row"><span>#LAP-019</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div>
+            <h3 class="drawer-report-title">Jalan berlubang di pintu 4</h3>
+            <p class="drawer-report-meta">Siti Aisyah · 19 Mei 2026<br>Pintu 4 USU</p>
+            <form action="#simpan-berhasil" method="get">
+              <div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+              <div class="form-group"><label for="status-019" class="form-label">Status baru *</label><select id="status-019" class="form-control"><option>Diterima</option><option>Diverifikasi</option><option selected>Dikerjakan</option><option>Selesai</option></select></div>
+              <div class="form-group"><label for="note-019" class="form-label">Catatan tindak lanjut *</label><textarea id="note-019" class="form-control" required>Penambalan aspal dingin sedang disiapkan oleh tim pemeliharaan jalan.</textarea></div>
+              <p class="field-hint">Status dan catatan akan terlihat oleh pelapor.</p>
+              <div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div>
+            </form>
+          </div>
+
+          <div class="drawer-pane drawer-018">
+            <div class="drawer-kicker">TINDAK LANJUT LAPORAN</div>
+            <h2 class="drawer-title">Ubah status</h2>
+            <div class="drawer-code-row"><span>#LAP-018</span><a href="admin-detail.html#lap-018" class="drawer-detail-link">Detail</a></div>
+            <h3 class="drawer-report-title">Lampu jalan mati di depan fakultas</h3>
+            <p class="drawer-report-meta">Nadia Putri · 19 Mei 2026<br>Jl. Almamater, Fakultas Teknik</p>
+            <form action="#simpan-berhasil" method="get">
+              <div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div>
+              <div class="form-group"><label for="status-018" class="form-label">Status baru *</label><select id="status-018" class="form-control"><option>Diterima</option><option>Diverifikasi</option><option>Dikerjakan</option><option selected>Selesai</option></select></div>
+              <div class="form-group"><label for="note-018" class="form-label">Catatan tindak lanjut *</label><textarea id="note-018" class="form-control" required>Tim sarpras sudah survei lokasi dan penggantian lampu dijadwalkan sore ini.</textarea></div>
+              <p class="field-hint">Status dan catatan akan terlihat oleh pelapor.</p>
+              <div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div>
+            </form>
+          </div>
+
+          <div class="drawer-pane drawer-017">
+            <div class="drawer-kicker">TINDAK LANJUT LAPORAN</div>
+            <h2 class="drawer-title">Ubah status</h2>
+            <div class="drawer-code-row"><span>#LAP-017</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div>
+            <h3 class="drawer-report-title">Keran air taman terus mengalir</h3>
+            <p class="drawer-report-meta">Anonim · 19 Mei 2026<br>Taman Biro Rektor USU</p>
+            <form action="#simpan-berhasil" method="get">
+              <div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-selesai">Selesai</span></div>
+              <div class="form-group"><label for="status-017" class="form-label">Status baru *</label><select id="status-017" class="form-control"><option>Diterima</option><option>Diverifikasi</option><option>Dikerjakan</option><option selected>Selesai</option></select></div>
+              <div class="form-group"><label for="note-017" class="form-label">Catatan tindak lanjut *</label><textarea id="note-017" class="form-control" required>Keran taman telah diganti dengan katup baru dan tidak lagi bocor.</textarea></div>
+              <p class="field-hint">Status dan catatan akan terlihat oleh pelapor.</p>
+              <div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div>
+            </form>
+          </div>
+
+          <!-- Drawer fallbacks for Page 2 & 3 items -->
+          <div class="drawer-pane drawer-016"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-016</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Proyektor aula rusak</h3><p class="drawer-report-meta">Bagus Pratama · 18 Mei 2026<br>Aula Fakultas Pertanian</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option selected>Dikerjakan</option><option>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Unit proyektor cadangan sedang dipasang oleh teknisi multimedia.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-015"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-015</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">AC ruang kelas tidak dingin</h3><p class="drawer-report-meta">Anonim · 16 Mei 2026<br>Fakultas Ekonomi dan Bisnis</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option selected>Dikerjakan</option><option>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Pembersihan evaporator dan pengisian freon dijadwalkan hari ini.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-014"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-014</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Lampu selasar lantai 2 berkedip</h3><p class="drawer-report-meta">Maya Sari · 16 Mei 2026<br>Gedung Kuliah FISIP</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-diverifikasi">Diverifikasi</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option selected>Dikerjakan</option><option>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Penggantian lampu LED dan ballast sedang diproses.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-013"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-013</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Sinyal WiFi lemah di gedung Fasilkom</h3><p class="drawer-report-meta">Hendra Wijaya · 15 Mei 2026<br>Fasilkom-TI USU</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-diterima">Diterima</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option selected>Diverifikasi</option><option>Dikerjakan</option><option>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Laporan diteruskan ke tim jaringan USU untuk pengukuran cakupan sinyal.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-012"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-012</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Sampah menumpuk di area kantin</h3><p class="drawer-report-meta">Anonim · 14 Mei 2026<br>Kantin Fakultas Ilmu Budaya</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-selesai">Selesai</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option>Dikerjakan</option><option selected>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Area kantin telah dibersihkan dan tong tambahan ditempatkan.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-011"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-011</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Garis batas parkir pudar</h3><p class="drawer-report-meta">Fajar Nugroho · 14 Mei 2026<br>Parkiran Fakultas Hukum</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-diterima">Diterima</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option selected>Diverifikasi</option><option>Dikerjakan</option><option>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Dimasukkan ke jadwal pengecatan marka parkir pekan ini.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-010"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-010</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Pintu bilik toilet gedung B rusak</h3><p class="drawer-report-meta">Lestari Putri · 13 Mei 2026<br>Gedung B FMIPA USU</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-diverifikasi">Diverifikasi</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option selected>Dikerjakan</option><option>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Penggantian engsel dan grendel pintu bilik sedang dikerjakan.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-009"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-009</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Drainase mampet depan gedung biro</h3><p class="drawer-report-meta">Andre Harahap · 12 Mei 2026<br>Jl. Dr. Mansyur Kampus USU</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option>Dikerjakan</option><option selected>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Pembersihan sedimen saluran drainase sedang dilakukan tim lapangan.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+
+          <div class="drawer-pane drawer-008"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-008</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Trotoar rusak dekat pintu masuk</h3><p class="drawer-report-meta">Siti Aisyah · 11 Mei 2026<br>Pintu 1 USU, Jl. Dr. Mansyur</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-selesai">Selesai</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option>Dikerjakan</option><option selected>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Paving block telah diratakan kembali dan aman dilalui pejalan kaki.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-007"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-007</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Lampu taman pusat mahasiswa padam</h3><p class="drawer-report-meta">Rafi Lubis · 10 Mei 2026<br>Gelanggang Mahasiswa USU</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-selesai">Selesai</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option>Dikerjakan</option><option selected>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Seluruh lampu taman telah menyala normal kembali.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-006"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-006</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Atap kanopi parkir sepeda lepas</h3><p class="drawer-report-meta">Anonim · 09 Mei 2026<br>Perpustakaan Pusat USU</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-diterima">Diterima</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option selected>Diverifikasi</option><option>Dikerjakan</option><option>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Menunggu pemasangan baut penguat kanopi oleh tim teknis.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-005"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-005</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Router ruang baca pascasarjana offline</h3><p class="drawer-report-meta">Dina Nasution · 08 Mei 2026<br>Sekolah Pascasarjana USU</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-diverifikasi">Diverifikasi</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option selected>Dikerjakan</option><option>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Tim jaringan mengonfigurasi ulang switch lantai 1.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-004"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-004</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Pipa wastafel bocor di lantai 1</h3><p class="drawer-report-meta">Kevin Simanjuntak · 07 Mei 2026<br>Fakultas Kedokteran USU</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option>Dikerjakan</option><option selected>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Penggantian seal karet pipa pembuangan sedang berlangsung.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-003"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-003</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Penanda zebra cross gerbang 2 pudar</h3><p class="drawer-report-meta">Nadia Putri · 06 Mei 2026<br>Pintu 2 USU</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-dikerjakan">Dikerjakan</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option selected>Dikerjakan</option><option>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Pengecatan ulang dijadwalkan akhir pekan agar tidak mengganggu lalu lintas.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-002"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-002</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Daun kering menumpuk di selokan</h3><p class="drawer-report-meta">Anonim · 05 Mei 2026<br>Fakultas Kehutanan USU</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-diterima">Diterima</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option selected>Diverifikasi</option><option>Dikerjakan</option><option>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Diteruskan ke unit kebersihan lapangan.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+          <div class="drawer-pane drawer-001"><div class="drawer-kicker">TINDAK LANJUT LAPORAN</div><h2 class="drawer-title">Ubah status</h2><div class="drawer-code-row"><span>#LAP-001</span><a href="admin-detail.html" class="drawer-detail-link">Detail</a></div><h3 class="drawer-report-title">Stopkontak ruang seminar longgar</h3><p class="drawer-report-meta">Tania Siregar · 04 Mei 2026<br>Fakultas Psikologi USU</p><form action="#simpan-berhasil" method="get"><div class="form-group"><span class="form-label">Status saat ini</span><span class="badge-pill badge-selesai">Selesai</span></div><div class="form-group"><label class="form-label">Status baru *</label><select class="form-control"><option>Diterima</option><option>Diverifikasi</option><option>Dikerjakan</option><option selected>Selesai</option></select></div><div class="form-group"><label class="form-label">Catatan tindak lanjut *</label><textarea class="form-control" required>Stopkontak sudah diganti baru dan diuji aman.</textarea></div><div class="drawer-actions"><a href="admin-kelola.html" class="btn btn-outline">Batal</a><button type="submit" class="btn btn-primary">Simpan perubahan</button></div></form></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-simple">
+    <div class="container footer-simple-inner">
+      <div class="footer-simple-left">
+        <span class="footer-simple-brand">LaporUSU</span>
+        <span>Suara Anda berarti untuk perubahan kampus.</span>
+        <a href="login.html" class="footer-simple-link">Keluar</a>
+      </div>
+      <span class="footer-simple-tag">LAPOR / PANTAU / TUNTAS</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — LaporUSU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header site-header--white">
+    <div class="container navbar">
+      <a href="user-beranda.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21s7-6.2 7-11.5A7 7 0 1 0 5 9.5C5 14.8 12 21 12 21Z"/>
+            <path d="M12 7v4"/>
+            <circle cx="12" cy="14" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span>LaporUSU</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="css-toggle-input">
+      <label for="nav-toggle" class="hamburger-btn" aria-label="Buka menu navigasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+      </label>
+
+      <div class="nav-menu-wrap">
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="user-beranda.html" class="nav-link nav-link--active">Beranda</a>
+          <a href="user-pantau.html" class="nav-link">Pantau</a>
+          <a href="#statistik" class="nav-link">Statistik</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="user-buat-laporan.html" class="btn btn-primary btn-sm">Buat Laporan</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-main">
+        <div>
+          <span class="hero-eyebrow">Platform Pelaporan Warga Kampus USU</span>
+          <h1 class="hero-title">
+            Lapor.<br>
+            Pantau.
+            <span class="hero-title-accent">Tuntas.</span>
+          </h1>
+          <p class="hero-desc">
+            Ada jalan rusak, lampu mati, atau toilet bermasalah? Laporkan dalam hitungan menit,
+            lalu pantau penyelesaiannya secara terbuka bersama seluruh civitas USU.
+            Membaca dan berkomentar tidak perlu login.
+          </p>
+          <div class="hero-cta-row">
+            <a href="user-buat-laporan.html" class="btn btn-gold">Buat Laporan Sekarang</a>
+            <a href="user-pantau.html" class="btn btn-outline-light">Lihat Semua Laporan</a>
+          </div>
+        </div>
+
+        <div class="hero-preview-col">
+          <input type="radio" name="hero-slide" id="hero-slide-1" class="css-toggle-input" checked>
+          <input type="radio" name="hero-slide" id="hero-slide-2" class="css-toggle-input">
+          <input type="radio" name="hero-slide" id="hero-slide-3" class="css-toggle-input">
+
+          <div class="hero-preview-wrap">
+            <article class="hero-preview-card hero-slide-1">
+              <div class="hero-preview-top">
+                <span class="hero-preview-code">CONTOH LAPORAN · #LAP-018</span>
+                <span class="badge-pill badge-diproses">Diproses</span>
+              </div>
+              <h2 class="hero-preview-title">
+                <a href="user-detail.html#lap-018">Lampu jalan mati di depan fakultas</a>
+              </h2>
+              <p class="hero-preview-meta">Kategori Penerangan · Fakultas Teknik · dilaporkan 18 Mei 2026</p>
+              <div class="step-bar">
+                <div class="step-bar-item">
+                  <span class="step-bar-track step-bar-track--green"></span>
+                  <span class="step-bar-label">Dilaporkan</span>
+                </div>
+                <div class="step-bar-item">
+                  <span class="step-bar-track step-bar-track--green"></span>
+                  <span class="step-bar-label">Diverifikasi</span>
+                </div>
+                <div class="step-bar-item">
+                  <span class="step-bar-track step-bar-track--amber"></span>
+                  <span class="step-bar-label">Diproses</span>
+                </div>
+                <div class="step-bar-item">
+                  <span class="step-bar-track"></span>
+                  <span class="step-bar-label">Selesai</span>
+                </div>
+              </div>
+              <div class="hero-preview-update">
+                Update terbaru: Tim sarpras sudah survei lokasi dan penggantian lampu dijadwalkan.
+              </div>
+            </article>
+
+            <article class="hero-preview-card hero-slide-2">
+              <div class="hero-preview-top">
+                <span class="hero-preview-code">CONTOH LAPORAN · #LAP-024</span>
+                <span class="badge-pill badge-diterima">Diterima</span>
+              </div>
+              <h2 class="hero-preview-title">
+                <a href="user-detail.html#lap-024">WiFi perpustakaan sering terputus</a>
+              </h2>
+              <p class="hero-preview-meta">Kategori WiFi &amp; Internet · Perpustakaan Pusat · dilaporkan 20 Mei 2026</p>
+              <div class="step-bar">
+                <div class="step-bar-item">
+                  <span class="step-bar-track step-bar-track--green"></span>
+                  <span class="step-bar-label">Dilaporkan</span>
+                </div>
+                <div class="step-bar-item">
+                  <span class="step-bar-track"></span>
+                  <span class="step-bar-label">Diverifikasi</span>
+                </div>
+                <div class="step-bar-item">
+                  <span class="step-bar-track"></span>
+                  <span class="step-bar-label">Diproses</span>
+                </div>
+                <div class="step-bar-item">
+                  <span class="step-bar-track"></span>
+                  <span class="step-bar-label">Selesai</span>
+                </div>
+              </div>
+              <div class="hero-preview-update">
+                Update terbaru: Laporan masuk ke antrean verifikasi dan diteruskan ke Unit TI USU.
+              </div>
+            </article>
+
+            <article class="hero-preview-card hero-slide-3">
+              <div class="hero-preview-top">
+                <span class="hero-preview-code">CONTOH LAPORAN · #LAP-015</span>
+                <span class="badge-pill badge-dikerjakan">Dikerjakan</span>
+              </div>
+              <h2 class="hero-preview-title">
+                <a href="user-detail.html#lap-015">AC ruang kuliah tidak dingin</a>
+              </h2>
+              <p class="hero-preview-meta">Kategori AC &amp; Ruang Kelas · FEB USU · dilaporkan 16 Mei 2026</p>
+              <div class="step-bar">
+                <div class="step-bar-item">
+                  <span class="step-bar-track step-bar-track--green"></span>
+                  <span class="step-bar-label">Dilaporkan</span>
+                </div>
+                <div class="step-bar-item">
+                  <span class="step-bar-track step-bar-track--blue"></span>
+                  <span class="step-bar-label">Diverifikasi</span>
+                </div>
+                <div class="step-bar-item">
+                  <span class="step-bar-track step-bar-track--amber"></span>
+                  <span class="step-bar-label">Diproses</span>
+                </div>
+                <div class="step-bar-item">
+                  <span class="step-bar-track"></span>
+                  <span class="step-bar-label">Selesai</span>
+                </div>
+              </div>
+              <div class="hero-preview-update">
+                Update terbaru: Teknisi gedung sedang melakukan pembersihan filter dan pengisian freon.
+              </div>
+            </article>
+
+            <label for="hero-slide-2" class="hero-arrow-btn arrow-to-2" aria-label="Contoh laporan berikutnya">&#8594;</label>
+            <label for="hero-slide-3" class="hero-arrow-btn arrow-to-3" aria-label="Contoh laporan berikutnya">&#8594;</label>
+            <label for="hero-slide-1" class="hero-arrow-btn arrow-to-1" aria-label="Kembali ke contoh pertama">&#8594;</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats-bar">
+        <div class="container hero-stats-grid">
+          <div>
+            <div class="hero-stat-value">120</div>
+            <div class="hero-stat-label">Laporan masuk</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">60</div>
+            <div class="hero-stat-label">Laporan tuntas</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">45</div>
+            <div class="hero-stat-label">Sedang dikerjakan</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">3 Hari</div>
+            <div class="hero-stat-label">Rata-rata hari penyelesaian</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Apa yang ingin kamu laporkan?</h2>
+            <p class="section-subtitle">Pilih kategori, tulis masalahnya, tambahkan foto dan lokasi. Selesai.</p>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <a href="user-buat-laporan.html" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 20L9 4M19 20L15 4M12 6v2M12 11v2M12 16v2"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="category-card-title">Jalan &amp; Trotoar</h3>
+              <p class="category-card-desc">Berlubang, retak, tergenang</p>
+            </div>
+          </a>
+
+          <a href="user-buat-laporan.html" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.3 1.4 1.5 2.4h4.6c.2-1 .8-1.8 1.5-2.4A6 6 0 0 0 12 3Z"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="category-card-title">Penerangan</h3>
+              <p class="category-card-desc">Lampu mati atau redup</p>
+            </div>
+          </a>
+
+          <a href="user-buat-laporan.html" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="category-card-title">Sampah &amp; Kebersihan</h3>
+              <p class="category-card-desc">Menumpuk, bau, tong penuh</p>
+            </div>
+          </a>
+
+          <a href="user-buat-laporan.html" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 4v7a5 5 0 0 0 10 0V4M5 11h14M9 16v4M15 16v4M7 20h10"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="category-card-title">Toilet</h3>
+              <p class="category-card-desc">Rusak, kotor, air mati</p>
+            </div>
+          </a>
+
+          <a href="user-buat-laporan.html" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="8" rx="2"/>
+                <path d="M7 13h10M8 17l-1 3M12 17v3M16 17l1 3"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="category-card-title">AC &amp; Ruang Kelas</h3>
+              <p class="category-card-desc">Tidak dingin, bocor, rusak</p>
+            </div>
+          </a>
+
+          <a href="user-buat-laporan.html" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/>
+                <circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="category-card-title">WiFi &amp; Internet</h3>
+              <p class="category-card-desc">Lambat, putus, tidak ada sinyal</p>
+            </div>
+          </a>
+
+          <a href="user-buat-laporan.html" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="3"/>
+                <path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="category-card-title">Parkir</h3>
+              <p class="category-card-desc">Penuh, semrawut, tidak tertata</p>
+            </div>
+          </a>
+
+          <a href="user-buat-laporan.html" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="category-card-title">Keamanan</h3>
+              <p class="category-card-desc">Area rawan, CCTV, kehilangan</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Tiga langkah menuju tuntas</h2>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-kicker">01 · LAPOR</div>
+            <h3 class="step-card-title">Sampaikan masalahnya</h3>
+            <p class="step-card-desc">
+              Pilih kategori, tandai lokasi di peta, unggah foto, dan jelaskan singkat. Bisa lapor tanpa ribet.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-kicker">02 · PANTAU</div>
+            <h3 class="step-card-title">Lihat statusnya terbuka</h3>
+            <p class="step-card-desc">
+              Setiap laporan punya status dan riwayat update yang bisa dilihat siapa saja, tanpa harus login.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-kicker">03 · TUNTAS</div>
+            <h3 class="step-card-title">Selesai dan terbukti</h3>
+            <p class="step-card-desc">
+              Pengelola mengunggah foto bukti penyelesaian. Pelapor mengonfirmasi, atau membuka kembali jika belum beres.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Laporan terbaru, terbuka untuk semua</h2>
+            <p class="section-subtitle">Baca seperti artikel, tambahkan komentar tanpa login. Data di bawah hanya ilustrasi.</p>
+          </div>
+          <a href="user-pantau.html" class="section-link">Lihat semua laporan &#8594;</a>
+        </div>
+
+        <div class="reports-grid">
+          <a href="user-detail.html#lap-018" class="report-card">
+            <div>
+              <div class="report-card-top">
+                <span class="report-card-cat">Penerangan</span>
+                <span class="badge-pill badge-dikerjakan">Dikerjakan</span>
+              </div>
+              <h3 class="report-card-title">Lampu jalan mati di depan fakultas</h3>
+              <p class="report-card-meta">Fakultas Teknik · 18 Mei 2026 · 12 komentar</p>
+            </div>
+            <div class="mini-progress">
+              <span class="mini-seg mini-seg--green"></span>
+              <span class="mini-seg mini-seg--green"></span>
+              <span class="mini-seg mini-seg--orange"></span>
+              <span class="mini-seg"></span>
+            </div>
+          </a>
+
+          <a href="user-detail.html#lap-015" class="report-card">
+            <div>
+              <div class="report-card-top">
+                <span class="report-card-cat">AC &amp; Ruang Kelas</span>
+                <span class="badge-pill badge-diverifikasi">Diverifikasi</span>
+              </div>
+              <h3 class="report-card-title">AC ruang kuliah tidak dingin</h3>
+              <p class="report-card-meta">FEB USU · 16 Mei 2026 · 5 komentar</p>
+            </div>
+            <div class="mini-progress">
+              <span class="mini-seg mini-seg--green"></span>
+              <span class="mini-seg mini-seg--blue"></span>
+              <span class="mini-seg"></span>
+              <span class="mini-seg"></span>
+            </div>
+          </a>
+
+          <a href="user-detail.html#lap-008" class="report-card">
+            <div>
+              <div class="report-card-top">
+                <span class="report-card-cat">Jalan &amp; Trotoar</span>
+                <span class="badge-pill badge-selesai">Selesai</span>
+              </div>
+              <h3 class="report-card-title">Jalan berlubang dekat gerbang</h3>
+              <p class="report-card-meta">Pintu 1 USU · 11 Mei 2026 · 8 komentar</p>
+            </div>
+            <div class="mini-progress">
+              <span class="mini-seg mini-seg--green"></span>
+              <span class="mini-seg mini-seg--green"></span>
+              <span class="mini-seg mini-seg--green"></span>
+              <span class="mini-seg mini-seg--green"></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--last" id="statistik">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Statistik Terbaru</h2>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stats-card">
+            <h3 class="stats-card-title">Laporan per Kategori</h3>
+            <div class="bar-chart">
+              <div class="bar-row">
+                <span class="bar-label">Lampu</span>
+                <div class="bar-track"><div class="bar-fill bar-w-95">23</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Jalan</span>
+                <div class="bar-track"><div class="bar-fill bar-w-79">19</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Sampah</span>
+                <div class="bar-track"><div class="bar-fill bar-w-68">16</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">WiFi</span>
+                <div class="bar-track"><div class="bar-fill bar-w-63">15</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Toilet</span>
+                <div class="bar-track"><div class="bar-fill bar-w-59">14</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">AC</span>
+                <div class="bar-track"><div class="bar-fill bar-w-52">12</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Parkir</span>
+                <div class="bar-track"><div class="bar-fill bar-w-40">9</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Keamanan</span>
+                <div class="bar-track"><div class="bar-fill bar-w-36">8</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Lainnya</span>
+                <div class="bar-track"><div class="bar-fill bar-w-26">6</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-card">
+            <h3 class="stats-card-title">Distribusi Status</h3>
+            <div class="stacked-bar" aria-label="Distribusi status laporan">
+              <span class="stacked-blue"></span>
+              <span class="stacked-gold"></span>
+              <span class="stacked-orange"></span>
+              <span class="stacked-green"></span>
+            </div>
+            <div class="legend-list">
+              <div class="legend-row">
+                <span class="legend-key"><span class="dot dot--blue"></span> Dilaporkan</span>
+                <span class="legend-val">5 (4%)</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-key"><span class="dot dot--gold"></span> Diverifikasi</span>
+                <span class="legend-val">10 (8%)</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-key"><span class="dot dot--orange"></span> Diproses</span>
+                <span class="legend-val">45 (38%)</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-key"><span class="dot dot--green"></span> Tuntas</span>
+                <span class="legend-val">60 (50%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-dark">
+    <div class="container">
+      <div class="footer-dark-grid">
+        <div>
+          <div class="footer-brand">LaporUSU</div>
+          <p class="footer-tagline">Lapor, pantau, tuntas.</p>
+          <p class="footer-text">
+            Sampaikan masalah di sekitar kampus dan pantau penyelesaiannya. Bersama, wujudkan USU yang lebih nyaman untuk semua.
+          </p>
+          <div class="social-row">
+            <a href="#top" class="social-btn" aria-label="Instagram LaporUSU">
+              <svg viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="4"/>
+                <circle cx="12" cy="12" r="3.5"/>
+                <circle cx="17" cy="7" r="0.9" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#top" class="social-btn" aria-label="Repositori LaporUSU">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 19c-4.5 1.4-4.5-2.5-6-3m12 6v-3.5c0-1 .1-1.7-.5-2.3 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.5-.6 1.2-.5 2.3V22"/>
+              </svg>
+            </a>
+            <a href="#top" class="social-btn" aria-label="Kanal YouTube LaporUSU">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="6" width="18" height="12" rx="3"/>
+                <polygon points="10,9.5 15,12 10,14.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Jelajahi</h3>
+          <ul class="footer-links">
+            <li><a href="user-beranda.html">Beranda</a></li>
+            <li><a href="user-pantau.html">Pantau laporan</a></li>
+            <li><a href="#statistik">Statistik</a></li>
+            <li><a href="login.html">Ganti akun / Keluar</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Untuk civitas USU</h3>
+          <p class="footer-uni-name">Universitas Sumatera Utara</p>
+          <p class="footer-text">Satu laporanmu, langkah nyata untuk kampus yang lebih baik.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; LaporUSU. Project Pemrograman Website 1. Kelompok 4
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

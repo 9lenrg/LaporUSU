@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Laporan (Admin) — LaporUSU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="admin-kelola.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21s7-6.2 7-11.5A7 7 0 1 0 5 9.5C5 14.8 12 21 12 21Z"/>
+            <path d="M12 7v4"/>
+            <circle cx="12" cy="14" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span>LaporUSU</span>
+      </a>
+      <a href="login.html" class="admin-header-link">Keluar</a>
+    </div>
+  </header>
+
+  <div class="container back-bar">
+    <a href="admin-kelola.html" class="back-link">Kembali</a>
+  </div>
+
+  <main class="container detail-wrapper detail-wrapper--with-back">
+    <div id="komentar-terkirim" class="alert-banner">
+      <span>Tanggapan resmi petugas berhasil dipublikasikan ke laporan ini.</span>
+      <a href="#lap-018" class="alert-close">Tutup</a>
+    </div>
+
+    <section id="lap-024" class="detail-panel detail-panel--target-only">
+      <div class="detail-grid">
+        <div class="detail-main">
+          <article class="card">
+            <div class="pill-row">
+              <span class="badge-pill badge-category">WiFi &amp; Internet</span>
+              <span class="badge-pill badge-diterima">Diterima</span>
+            </div>
+            <h1 class="detail-title">WiFi perpustakaan sering terputus</h1>
+            <p class="detail-meta">Dilaporkan oleh Nadia Putri · 20 Mei 2026 · Perpustakaan pusat · 138 dilihat</p>
+            <div class="detail-photo">
+              <img src="assets/hero-usu.jpg" alt="Perpustakaan Pusat USU">
+            </div>
+            <div class="detail-body">
+              <p>
+                Koneksi WiFi USU-Hotspot di lantai 2 dan 3 Perpustakaan Pusat sering terputus setiap 10–15 menit sejak kemarin siang,
+                terutama saat jam sibuk mahasiswa mengerjakan tugas akhir.
+              </p>
+            </div>
+            <input type="checkbox" id="up-a024" class="css-toggle-input upvote-checkbox">
+            <label for="up-a024" class="upvote-btn">
+              <span class="upvote-count-default">Saya juga mengalami · 31</span>
+              <span class="upvote-count-checked">Saya juga mengalami · 32</span>
+            </label>
+          </article>
+        </div>
+        <aside class="detail-side">
+          <div class="card card--compact">
+            <h2 class="side-card-title">Status penyelesaian</h2>
+            <div class="mini-progress">
+              <span class="mini-seg mini-seg--green"></span>
+              <span class="mini-seg"></span>
+              <span class="mini-seg"></span>
+              <span class="mini-seg"></span>
+            </div>
+            <div class="timeline-list">
+              <div class="timeline-item">
+                <span class="dot dot--orange"></span>
+                <div>
+                  <p class="timeline-status">Diterima</p>
+                  <p class="timeline-desc">20 Mei 2026 · Laporan masuk</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card card--compact">
+            <h2 class="side-card-title">Detail</h2>
+            <div class="detail-spec-box">
+              <div class="spec-row"><span class="spec-key">Nomor:</span><span class="spec-val">#LAP-024</span></div>
+              <div class="spec-row"><span class="spec-key">Kategori:</span><span class="spec-val">WiFi &amp; Internet</span></div>
+              <div class="spec-row"><span class="spec-key">Lokasi:</span><span class="spec-val">Perpustakaan pusat</span></div>
+              <div class="spec-row"><span class="spec-key">Ditangani oleh:</span><span class="spec-val">Unit TI USU</span></div>
+            </div>
+          </div>
+          <div class="map-widget">
+            <div class="map-zoom-controls">
+              <span class="map-zoom-btn">+</span>
+              <span class="map-zoom-btn">&minus;</span>
+            </div>
+            <div class="map-blocks">
+              <div class="map-block"></div><div class="map-block">Area kampus</div><div class="map-block"></div>
+              <div class="map-block"></div><div class="map-block"></div><div class="map-block"></div>
+              <div class="map-block"></div><div class="map-block"></div><div class="map-block"></div>
+            </div>
+            <div class="map-pin" aria-hidden="true"><span class="map-pin-core"></span></div>
+            <span class="map-badge">Pratinjau peta ilustratif</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="lap-018" class="detail-panel detail-panel--default">
+      <div class="detail-grid">
+        <div class="detail-main">
+          <article class="card">
+            <div class="pill-row">
+              <span class="badge-pill badge-category">Penerangan</span>
+              <span class="badge-pill badge-diproses">Diproses</span>
+            </div>
+
+            <h1 class="detail-title">Lampu jalan mati di depan fakultas</h1>
+            <p class="detail-meta">
+              Dilaporkan oleh Nadia Putri · 18 Mei 2026 · Jl. Almamater, Fakultas Teknik · 214 dilihat
+            </p>
+
+            <div class="detail-photo">
+              <img src="assets/foto-lampu-jalan.jpg" alt="Foto lampu jalan mati di depan gedung Fakultas Teknik USU">
+            </div>
+
+            <div class="detail-body">
+              <p>
+                Sudah beberapa malam lampu jalan di area ini padam, sehingga jalan menjadi sangat gelap saat mahasiswa pulang dari kegiatan malam.
+                Titik yang terdampak berada di sepanjang jalur pejalan kaki depan Gedung Kuliah Fakultas Teknik hingga persimpangan Jl. Almamater.
+              </p>
+              <p>
+                Dikhawatirkan kondisi minim penerangan ini berisiko bagi keselamatan pejalan kaki maupun pengendara. Mohon tim teknis dapat melakukan pengecekan jaringan serta penggantian lampu.
+              </p>
+            </div>
+
+            <input type="checkbox" id="up-a018" class="css-toggle-input upvote-checkbox">
+            <label for="up-a018" class="upvote-btn">
+              <span class="upvote-count-default">Saya juga mengalami · 48</span>
+              <span class="upvote-count-checked">Saya juga mengalami · 49</span>
+            </label>
+          </article>
+
+          <section class="card">
+            <h2 class="comments-title">Komentar (12)</h2>
+
+            <form action="#komentar-terkirim" method="get">
+              <div class="form-group">
+                <label for="admin-comment-name" class="form-label">Nama</label>
+                <input type="text" id="admin-comment-name" class="form-control" placeholder="Nama Petugas" required>
+              </div>
+              <div class="form-group">
+                <label for="admin-comment-body" class="form-label">Komentar kamu</label>
+                <textarea id="admin-comment-body" class="form-control" placeholder="Tulis komentar, tambahan informasi, atau saran..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Kirim Komentar</button>
+            </form>
+
+            <div class="comment-list">
+              <input type="checkbox" id="more-comments-admin" class="css-toggle-input more-comments-checkbox">
+
+              <div class="comment-item comment-item--official">
+                <div class="avatar">PU</div>
+                <div class="comment-content">
+                  <div class="comment-header">
+                    <span class="comment-author">Petugas Sarpras USU</span>
+                    <span class="badge-pill badge-pengelola">Pengelola</span>
+                    <span class="comment-time">· 19 Mei 2026</span>
+                  </div>
+                  <p class="comment-text">
+                    Terima kasih laporannya. Tim sudah survei lokasi dan penggantian lampu dijadwalkan pada sore hari ini pukul 16.00 WIB.
+                  </p>
+                  <div class="comment-actions">
+                    <input type="checkbox" id="like-apu" class="css-toggle-input like-checkbox">
+                    <span>Balas ·</span>
+                    <label for="like-apu" class="like-toggle">
+                      <span class="like-before">Suka 9</span>
+                      <span class="like-after">Disukai 10</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="comment-item">
+                <div class="avatar">AN</div>
+                <div class="comment-content">
+                  <div class="comment-header">
+                    <span class="comment-author">Anonim</span>
+                    <span class="comment-time">· 18 Mei 2026</span>
+                  </div>
+                  <p class="comment-text">
+                    Betul, di sebelah gerbang belakang juga gelap. Kalau pulang praktikum malam lewat jalur tersebut tidak ada penerangan sama sekali.
+                  </p>
+                  <div class="comment-actions">
+                    <input type="checkbox" id="like-aan" class="css-toggle-input like-checkbox">
+                    <span>Balas ·</span>
+                    <label for="like-aan" class="like-toggle">
+                      <span class="like-before">Suka 4</span>
+                      <span class="like-after">Disukai 5</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="comment-item comment-item--reply">
+                <div class="avatar">RK</div>
+                <div class="comment-content">
+                  <div class="comment-header">
+                    <span class="comment-author">Rizky Pratama</span>
+                    <span class="comment-time">· 18 Mei 2026</span>
+                  </div>
+                  <p class="comment-text">
+                    Sebaiknya dibuatkan laporan terpisah supaya titik gerbang belakang bisa dipantau sendiri oleh tim teknis.
+                  </p>
+                  <div class="comment-actions">
+                    <input type="checkbox" id="like-ark" class="css-toggle-input like-checkbox">
+                    <span>Balas ·</span>
+                    <label for="like-ark" class="like-toggle">
+                      <span class="like-before">Suka 2</span>
+                      <span class="like-after">Disukai 3</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="comment-item">
+                <div class="avatar">DS</div>
+                <div class="comment-content">
+                  <div class="comment-header">
+                    <span class="comment-author">Dimas Saputra</span>
+                    <span class="comment-time">· 18 Mei 2026</span>
+                  </div>
+                  <p class="comment-text">
+                    Setuju, semoga penggantiannya cepat selesai karena jadwal kelas sore sampai malam masih ramai mahasiswa.
+                  </p>
+                  <div class="comment-actions">
+                    <input type="checkbox" id="like-ads" class="css-toggle-input like-checkbox">
+                    <span>Balas ·</span>
+                    <label for="like-ads" class="like-toggle">
+                      <span class="like-before">Suka 1</span>
+                      <span class="like-after">Disukai 2</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="extra-comments">
+                <div class="comment-item">
+                  <div class="avatar">SA</div>
+                  <div class="comment-content">
+                    <div class="comment-header">
+                      <span class="comment-author">Siti Aisyah</span>
+                      <span class="comment-time">· 18 Mei 2026</span>
+                    </div>
+                    <p class="comment-text">
+                      Terima kasih sudah cepat direspons tim sarpras. Kami tunggu kabar pembaruannya di sini.
+                    </p>
+                    <div class="comment-actions">
+                      <span>Balas · Suka 2</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <label for="more-comments-admin" class="more-comments-btn">
+                <span class="more-comments-more">Muat komentar lainnya</span>
+                <span class="more-comments-less">Sembunyikan komentar tambahan</span>
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <aside class="detail-side">
+          <div class="card card--compact">
+            <h2 class="side-card-title">Status penyelesaian</h2>
+            <div class="mini-progress">
+              <span class="mini-seg mini-seg--green"></span>
+              <span class="mini-seg mini-seg--green"></span>
+              <span class="mini-seg mini-seg--orange"></span>
+              <span class="mini-seg"></span>
+            </div>
+            <div class="timeline-list">
+              <div class="timeline-item">
+                <span class="dot dot--blue"></span>
+                <div>
+                  <p class="timeline-status">Diproses</p>
+                  <p class="timeline-desc">19 Mei 2026 · Penggantian lampu dijadwalkan</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="dot dot--gold"></span>
+                <div>
+                  <p class="timeline-status">Diverifikasi</p>
+                  <p class="timeline-desc">18 Mei 2026 · Lokasi disurvei tim LaporUSU</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="dot dot--orange"></span>
+                <div>
+                  <p class="timeline-status">Dilaporkan</p>
+                  <p class="timeline-desc">18 Mei 2026 · Laporan masuk</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--compact">
+            <h2 class="side-card-title">Detail</h2>
+            <div class="detail-spec-box">
+              <div class="spec-row"><span class="spec-key">Nomor:</span><span class="spec-val">#LAP-018</span></div>
+              <div class="spec-row"><span class="spec-key">Kategori:</span><span class="spec-val">Penerangan</span></div>
+              <div class="spec-row"><span class="spec-key">Lokasi:</span><span class="spec-val">Jl. Almamater, FT</span></div>
+              <div class="spec-row"><span class="spec-key">Ditangani oleh:</span><span class="spec-val">Unit Sarpras USU</span></div>
+            </div>
+          </div>
+
+          <input type="radio" name="map-zoom" id="map-zoom-out" class="css-toggle-input" checked>
+          <input type="radio" name="map-zoom" id="map-zoom-in" class="css-toggle-input">
+          <div class="map-widget">
+            <div class="map-zoom-controls">
+              <label for="map-zoom-in" class="map-zoom-btn" title="Perbesar peta">+</label>
+              <label for="map-zoom-out" class="map-zoom-btn" title="Perkecil peta">&minus;</label>
+            </div>
+            <div class="map-blocks">
+              <div class="map-block"></div>
+              <div class="map-block">Area kampus</div>
+              <div class="map-block"></div>
+              <div class="map-block"></div>
+              <div class="map-block"></div>
+              <div class="map-block"></div>
+              <div class="map-block"></div>
+              <div class="map-block"></div>
+              <div class="map-block"></div>
+            </div>
+            <div class="map-pin" aria-hidden="true">
+              <span class="map-pin-core"></span>
+            </div>
+            <span class="map-badge">Pratinjau peta ilustratif</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
