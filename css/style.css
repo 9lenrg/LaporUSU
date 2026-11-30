@@ -2326,12 +2326,7 @@ textarea.form-control {
   margin: 0 0 10px;
 }
 
-.register-info-text {
-  font-size: 13px;
-  line-height: 1.65;
-  color: var(--text-muted);
-  margin: 0 0 24px;
-}
+
 
 .checkbox-inline {
   display: flex;
