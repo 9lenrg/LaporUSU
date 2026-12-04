@@ -66,6 +66,4 @@ Karena proyek ini merupakan aplikasi web statis (*frontend*), Anda dapat langsun
 3. **Buka di browser:**
    Klik dua kali pada file `index.html` atau buka menggunakan ekstensi **Live Server** di Visual Studio Code untuk pengalaman pengembangan yang lebih baik.
 
-## Kontribusi
 
-Kontribusi sangat terbuka untuk pengembangan lebih lanjut (seperti integrasi *backend*, penambahan fitur JavaScript interaktif, atau penyempurnaan responsivitas). Silakan lakukan *fork* repositori ini dan ajukan *Pull Request*.
