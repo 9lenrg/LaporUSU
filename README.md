@@ -1,4 +1,4 @@
-[readme_laporusu.md](https://github.com/user-attachments/files/35853068/readme_laporusu.md)
+
 # LaporUSU
 
 **LaporUSU** adalah antarmuka web (*frontend*) untuk sistem layanan pengaduan dan pelaporan fasilitas atau permasalahan di lingkungan Universitas Sumatera Utara (USU). Aplikasi ini dirancang untuk memudahkan civitas akademika dalam menyampaikan laporan, memantau status penanganan, serta membantu pihak pengelola (admin) dalam menindaklanjuti setiap aduan.
